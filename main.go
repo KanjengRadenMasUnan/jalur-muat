@@ -1483,7 +1483,10 @@ func main() {
 		defer store.fsClient.Close()
 	}
 
-	port := getEnv("PORT", "3636")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 
 	const maxRequestBodySize = 1 << 20 // 1 MB
 	const requestTimeoutDuration = 30 * time.Second
